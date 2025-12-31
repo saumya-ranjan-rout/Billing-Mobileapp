@@ -1,0 +1,16 @@
+# ninja log v5
+101	4331	0	G:/Billing_saas/packages/MobileApp/android/app/.cxx/Debug/751656j4/arm64-v8a/CMakeFiles/cmake.verify_globs	91accef7a3519646
+49	53707	7868985382404032	safeareacontext_autolinked_build/CMakeFiles/react_codegen_safeareacontext.dir/a27c7c11dcfbf64cc5d63e751cd97837/renderer/components/safeareacontext/EventEmitters.cpp.o	7ed5bee575fbd47a
+3	61837	7868985461429519	CMakeFiles/appmodules.dir/OnLoad.cpp.o	21bb9016ac73b473
+21	66164	7868985504120023	safeareacontext_autolinked_build/CMakeFiles/react_codegen_safeareacontext.dir/75da23c42c23c3635141d67feeb6f5cc/components/safeareacontext/RNCSafeAreaViewState.cpp.o	7f0bb3e95c15bfab
+41	72472	7868985569505510	safeareacontext_autolinked_build/CMakeFiles/react_codegen_safeareacontext.dir/6e4b237e590407ac0a018b5351ba2af4/components/safeareacontext/ComponentDescriptors.cpp.o	11bcb73e80d1b01f
+13	77142	7868985615070203	CMakeFiles/appmodules.dir/G_/Billing_saas/packages/MobileApp/android/app/build/generated/autolinking/src/main/jni/autolinking.cpp.o	51d66358bd5e72aa
+31	77460	7868985618507567	safeareacontext_autolinked_build/CMakeFiles/react_codegen_safeareacontext.dir/75da23c42c23c3635141d67feeb6f5cc/components/safeareacontext/RNCSafeAreaViewShadowNode.cpp.o	7013c06a380620c6
+66176	83730	7868985680899689	safeareacontext_autolinked_build/CMakeFiles/react_codegen_safeareacontext.dir/f27d0b8d235a09c2986de6cb056b5921/jni/react/renderer/components/safeareacontext/States.cpp.o	358d5bfc599b4f8a
+53723	84508	7868985689902377	safeareacontext_autolinked_build/CMakeFiles/react_codegen_safeareacontext.dir/f27d0b8d235a09c2986de6cb056b5921/jni/react/renderer/components/safeareacontext/Props.cpp.o	545c8e4eb14cbe7c
+61839	86539	7868985709532029	safeareacontext_autolinked_build/CMakeFiles/react_codegen_safeareacontext.dir/29a0f28bbbacbe0a414caf52b8e8f862/safeareacontext/safeareacontextJSI-generated.cpp.o	8ec9ed218fea7c72
+77144	93713	7868985782019053	safeareacontext_autolinked_build/CMakeFiles/react_codegen_safeareacontext.dir/dc398edcb4378bdaec8aec1fbe57999e/generated/source/codegen/jni/safeareacontext-generated.cpp.o	1acafc52eb08f37b
+72473	94301	7868985788689604	safeareacontext_autolinked_build/CMakeFiles/react_codegen_safeareacontext.dir/35048b03a9aea681711c3965c7b51bc0/react/renderer/components/safeareacontext/ShadowNodes.cpp.o	6b455e06ebbe3dad
+94302	94736	7868985792963650	G:/Billing_saas/packages/MobileApp/android/app/build/intermediates/cxx/Debug/751656j4/obj/arm64-v8a/libreact_codegen_safeareacontext.so	2c9b5d251d30b603
+94737	95039	7868985796089993	G:/Billing_saas/packages/MobileApp/android/app/build/intermediates/cxx/Debug/751656j4/obj/arm64-v8a/libappmodules.so	56cc7bf663777252
+35	183	0	G:/Billing_saas/packages/MobileApp/android/app/.cxx/Debug/751656j4/arm64-v8a/CMakeFiles/cmake.verify_globs	91accef7a3519646
