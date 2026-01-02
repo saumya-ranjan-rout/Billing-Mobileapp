@@ -102,28 +102,53 @@ const CustomerLoyaltyDashboard: React.FC<CustomerLoyaltyDashboardProps> = ({
 
         {recentTransactions?.length > 0 ? (
           recentTransactions.map((tx: any) => (
-            <View key={tx.id} style={styles.transactionRow}>
-              <View>
-                <Text style={styles.transactionText}>
-                  {tx.description}
-                </Text>
-                <Text style={styles.transactionDate}>
-                  {new Date(tx.createdAt).toLocaleDateString()}
-                </Text>
-              </View>
+            // <View key={tx.id} style={styles.transactionRow}>
+            //   <View>
+            //     <Text style={styles.transactionText}>
+            //       {tx.description}
+            //     </Text>
+            //     <Text style={styles.transactionDate}>
+            //       {new Date(tx.createdAt).toLocaleDateString()}
+            //     </Text>
+            //   </View>
 
-              <Text
-                style={[
-                  styles.transactionAmount,
-                  tx.cashbackAmount > 0
-                    ? styles.green
-                    : styles.red,
-                ]}
-              >
-                {tx.cashbackAmount > 0 ? "+" : ""}
-                {tx.cashbackAmount}
-              </Text>
-            </View>
+            //   <Text
+            //     style={[
+            //       styles.transactionAmount,
+            //       tx.cashbackAmount > 0
+            //         ? styles.green
+            //         : styles.red,
+            //     ]}
+            //   >
+            //     {tx.cashbackAmount > 0 ? "+" : ""}
+            //     {tx.cashbackAmount}
+            //   </Text>
+            // </View>
+            <View key={tx.id} style={styles.transactionRow}>
+  <View style={styles.transactionLeft}>
+    <Text
+      style={styles.transactionText}
+      numberOfLines={1}
+      ellipsizeMode="tail"
+    >
+      {tx.description}
+    </Text>
+    <Text style={styles.transactionDate}>
+      {new Date(tx.createdAt).toLocaleDateString()}
+    </Text>
+  </View>
+
+  <Text
+    style={[
+      styles.transactionAmount,
+      tx.cashbackAmount > 0 ? styles.green : styles.red,
+    ]}
+  >
+    {tx.cashbackAmount > 0 ? "+" : ""}
+    {tx.cashbackAmount}
+  </Text>
+</View>
+
           ))
         ) : (
           <Text style={styles.emptyText}>No transactions yet</Text>
@@ -140,13 +165,21 @@ const styles = StyleSheet.create({
     marginTop: 16,
   },
 
-  card: {
-    backgroundColor: "#fff",
-    padding: 16,
-    borderRadius: 10,
-    marginBottom: 16,
-    elevation: 2,
-  },
+  // card: {
+  //   backgroundColor: "#fff",
+  //   padding: 16,
+  //   borderRadius: 10,
+  //   marginBottom: 16,
+  //   elevation: 2,
+  // },
+card: {
+  backgroundColor: "#fff",
+  padding: 16,
+  borderRadius: 10,
+  marginBottom: 16,
+  elevation: 2,
+  overflow: "hidden", // 👈 VERY IMPORTANT
+},
 
   summaryRow: {
     flexDirection: "row",
@@ -239,14 +272,36 @@ const styles = StyleSheet.create({
     fontWeight: "700",
     marginBottom: 12,
   },
-  transactionRow: {
-    flexDirection: "row",
-    justifyContent: "space-between",
-    alignItems: "center",
-    borderBottomWidth: 1,
-    borderBottomColor: "#E5E7EB",
-    paddingVertical: 8,
-  },
+  // transactionRow: {
+  //   flexDirection: "row",
+  //   justifyContent: "space-between",
+  //   alignItems: "center",
+  //   borderBottomWidth: 1,
+  //   borderBottomColor: "#E5E7EB",
+  //   paddingVertical: 8,
+  // },
+transactionRow: {
+  flexDirection: "row",
+  alignItems: "center",
+  borderBottomWidth: 1,
+  borderBottomColor: "#E5E7EB",
+  paddingVertical: 8,
+  width: "100%", // 👈 force row to stay inside card
+},
+
+transactionLeft: {
+  flex: 1,
+  paddingRight: 12,
+},
+
+
+transactionAmount: {
+  fontWeight: "700",
+  minWidth: 50,     // fixed space
+  textAlign: "right",
+  flexShrink: 0,   // 👈 prevents shrinking & overflow
+},
+
   transactionText: {
     fontSize: 13,
   },
@@ -254,9 +309,9 @@ const styles = StyleSheet.create({
     fontSize: 11,
     color: "#6b7280",
   },
-  transactionAmount: {
-    fontWeight: "700",
-  },
+  // transactionAmount: {
+  //   fontWeight: "700",
+  // },
   emptyText: {
     textAlign: "center",
     color: "#6b7280",

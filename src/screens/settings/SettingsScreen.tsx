@@ -52,7 +52,7 @@ const SettingsScreen: React.FC = () => {
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const data = await get("/api/settings");
+        const data = await get("/settings");
         if (data) reset(data);
       } catch (err: any) {
         console.error("Failed to load settings:", err);
@@ -65,7 +65,7 @@ const SettingsScreen: React.FC = () => {
   // Submit form
   const onSubmit = async (data: SettingFormData) => {
     try {
-      await put("/api/settings", data);
+      await put("/settings", data);
       Toast.show({ type: "success", text1: "Settings updated successfully" });
     } catch (err: any) {
       console.error("Failed to save settings:", err);
