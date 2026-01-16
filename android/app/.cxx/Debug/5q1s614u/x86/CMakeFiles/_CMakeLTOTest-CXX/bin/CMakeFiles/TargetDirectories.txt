@@ -1,4 +1,0 @@
-G:/BillingMobile/MobileApp/android/app/.cxx/Debug/5q1s614u/x86/CMakeFiles/_CMakeLTOTest-CXX/bin/CMakeFiles/foo.dir
-G:/BillingMobile/MobileApp/android/app/.cxx/Debug/5q1s614u/x86/CMakeFiles/_CMakeLTOTest-CXX/bin/CMakeFiles/boo.dir
-G:/BillingMobile/MobileApp/android/app/.cxx/Debug/5q1s614u/x86/CMakeFiles/_CMakeLTOTest-CXX/bin/CMakeFiles/edit_cache.dir
-G:/BillingMobile/MobileApp/android/app/.cxx/Debug/5q1s614u/x86/CMakeFiles/_CMakeLTOTest-CXX/bin/CMakeFiles/rebuild_cache.dir

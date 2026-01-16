@@ -3,7 +3,7 @@ import type { RootState } from '../store/store'
 import { API_BASE_URL } from '@env'
 
 const baseQuery = fetchBaseQuery({
-  baseUrl: API_BASE_URL || 'http://192.168.29.179:3001/api',
+  baseUrl: API_BASE_URL || 'http://192.168.29.12:3001/api',
   prepareHeaders: (headers, { getState }) => {
     const token = (getState() as RootState).auth.token
     if (token) {

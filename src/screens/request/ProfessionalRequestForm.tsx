@@ -7,7 +7,10 @@ import {
   ActivityIndicator,
   StyleSheet,
   Alert,
+  Modal,
+  FlatList,
 } from "react-native";
+import { Picker } from "@react-native-picker/picker";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
@@ -23,6 +26,7 @@ const ProfessionalRequestForm: React.FC<{ onSuccess?: () => void }> = ({ onSucce
   const [professionals, setProfessionals] = useState<any[]>([]);
   const [searchTerm, setSearchTerm] = useState("");
   const [loading, setLoading] = useState(true);
+  const [open, setOpen] = useState(false);
 
   const { get, post } = useApi<any>();
 
@@ -40,12 +44,12 @@ const ProfessionalRequestForm: React.FC<{ onSuccess?: () => void }> = ({ onSucce
   useEffect(() => {
     const fetchProfessionals = async () => {
       try {
-        const res = await get("/api/professional-requests/professionals");
+        const res = await get("/professional-requests/professionals");
         const data = Array.isArray(res)
           ? res
           : Array.isArray(res?.data)
-          ? res.data
-          : [];
+            ? res.data
+            : [];
         setProfessionals(data);
       } catch (err: any) {
         console.error("Error fetching professionals:", err);
@@ -59,7 +63,7 @@ const ProfessionalRequestForm: React.FC<{ onSuccess?: () => void }> = ({ onSucce
 
   const onSubmit = async (data: RequestFormData) => {
     try {
-      await post("/api/professional-requests", { requestedId: data.professionalId });
+      await post("/professional-requests", { requestedId: data.professionalId });
       Alert.alert("Success", "Request sent successfully!");
       setValue("professionalId", "");
       setSearchTerm("");
@@ -81,18 +85,18 @@ const ProfessionalRequestForm: React.FC<{ onSuccess?: () => void }> = ({ onSucce
 
   return (
     <View style={styles.container}>
-      <Text style={styles.label}>Select Professional *</Text>
+      {/* <Text style={styles.label}>Select Professional *</Text> */}
 
       {/* Search Input */}
-      <TextInput
+      {/* <TextInput
         style={styles.input}
         placeholder="Type to search..."
         value={searchTerm}
         onChangeText={setSearchTerm}
-      />
+      /> */}
 
       {/* Professional Options */}
-      {filtered.length > 0 ? (
+      {/* {filtered.length > 0 ? (
         filtered.map((pro) => (
           <TouchableOpacity
             key={pro.id}
@@ -107,12 +111,84 @@ const ProfessionalRequestForm: React.FC<{ onSuccess?: () => void }> = ({ onSucce
         ))
       ) : (
         <Text style={styles.noData}>No professionals found</Text>
-      )}
+      )} */}
 
       {/* Validation Error */}
-      {errors.professionalId && (
+      {/* {errors.professionalId && (
         <Text style={styles.error}>{errors.professionalId.message}</Text>
-      )}
+      )} */}
+
+      <View style={styles.field}>
+        <Text style={styles.label}>Select Professional *</Text>
+
+        {/* Dropdown button */}
+        <TouchableOpacity
+          style={styles.dropdown}
+          onPress={() => setOpen(true)}
+        >
+          {/* <Text>
+            {watch("professionalId")
+              ? professionals.find(p => p.id === watch("professionalId"))?.firstName
+              : "Select professional"}
+          </Text> */}
+          <Text>
+            {(() => {
+              const selected = professionals.find(
+                p => p.id === watch("professionalId")
+              );
+              return selected
+                ? `${selected.firstName} ${selected.lastName} (${selected.email})`
+                : "Select professional";
+            })()}
+          </Text>
+        </TouchableOpacity>
+
+        {/* Validation error */}
+        {errors.professionalId && (
+          <Text style={styles.error}>{errors.professionalId.message}</Text>
+        )}
+      </View>
+
+      <Modal visible={open} transparent animationType="fade">
+        <View style={styles.modalOverlay}>
+          <View style={styles.modalContent}>
+
+            {/* Search */}
+            <TextInput
+              style={styles.input}
+              placeholder="Search by name or email..."
+              value={searchTerm}
+              onChangeText={setSearchTerm}
+            />
+
+            {/* Options */}
+            <FlatList
+              data={filtered}
+              keyExtractor={(item) => item.id}
+              ListEmptyComponent={<Text>No professionals found</Text>}
+              renderItem={({ item }) => (
+                <TouchableOpacity
+                  style={styles.option}
+                  onPress={() => {
+                    setValue("professionalId", item.id);
+                    setOpen(false);
+                    setSearchTerm("");
+                  }}
+                >
+                  <Text>
+                    {item.firstName} {item.lastName} ({item.email})
+                  </Text>                             
+                </TouchableOpacity>
+              )}
+            />
+
+            <TouchableOpacity onPress={() => setOpen(false)}>
+              <Text style={{ color: "red", marginTop: 10 }}>Close</Text>
+            </TouchableOpacity>
+
+          </View>
+        </View>
+      </Modal>
 
       {/* Submit Button */}
       <TouchableOpacity
@@ -157,4 +233,37 @@ const styles = StyleSheet.create({
     marginTop: 12,
   },
   buttonText: { color: "#fff", fontWeight: "600" },
+  field: {
+    marginBottom: 12,
+  },
+  // label: {
+  //   fontSize: 13,
+  //   color: "#555",
+  //   marginBottom: 4,
+  // },
+  // pickerWrapper: {
+  //   borderWidth: 1,
+  //   borderColor: "#ddd",
+  //   borderRadius: 6,
+  // },
+  dropdown: {
+    borderWidth: 1,
+    borderColor: "#ddd",
+    borderRadius: 6,
+    padding: 12,
+  },
+
+  modalOverlay: {
+    flex: 1,
+    backgroundColor: "rgba(0,0,0,0.4)",
+    justifyContent: "center",
+    padding: 20,
+  },
+
+  modalContent: {
+    backgroundColor: "#fff",
+    borderRadius: 8,
+    padding: 16,
+    maxHeight: "70%",
+  },
 });

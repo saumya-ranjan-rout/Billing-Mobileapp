@@ -1,5 +1,5 @@
 import React, { useEffect, useState, useCallback } from "react";
-import { View, Text, TouchableOpacity, ActivityIndicator, StyleSheet, Alert } from "react-native";
+import { View, Text, TouchableOpacity, ActivityIndicator, StyleSheet, Alert, FlatList } from "react-native";
 import { useApi } from "../../hooks/useApi";
 
 interface ProfessionalRequest {
@@ -107,61 +107,130 @@ const ProfessionalRequestList: React.FC = () => {
     }
   };
 
-  if (loading) {
-    return <ActivityIndicator size="large" color="#2563EB" />;
-  }
+  // loader is used in the return thatswhy its commented
+  // if (loading) {
+  //   return <ActivityIndicator size="large" color="#2563EB" />;
+  // }
 
-  return (
-    <View>
-      {requests.length === 0 && <Text>No requests found</Text>}
+  const renderItem = ({ item: req }: { item: ProfessionalRequest }) => (
+    <View style={styles.card}>
+      <Text style={styles.name}>{req.name}</Text>
+      <Text style={styles.email}>{req.email}</Text>
 
-      {requests.map((req) => (
-        <View key={req.id} style={styles.card}>
-          <Text style={styles.name}>{req.name}</Text>
-          <Text style={styles.email}>{req.email}</Text>
+      <Text style={styles.label}>
+        Requested By: {req.requestedBy.firstName} {req.requestedBy.lastName} ({req.requestedBy.role})
+      </Text>
 
-          <Text style={styles.label}>
-            Requested By: {req.requestedBy.firstName} {req.requestedBy.lastName} ({req.requestedBy.role})
-          </Text>
-          <Text style={styles.label}>
-            Requested To: {req.requestedTo.firstName} {req.requestedTo.lastName} ({req.requestedTo.role})
-          </Text>
+      <Text style={styles.label}>
+        Requested To: {req.requestedTo.firstName} {req.requestedTo.lastName} ({req.requestedTo.role})
+      </Text>
 
-          <Text style={styles.status}>{getStatusLabel(req.status)}</Text>
+      <Text style={styles.status}>{getStatusLabel(req.status)}</Text>
 
-          {req.status !== "Rejected" && (
-            <View style={styles.actions}>
-              {req.status !== "Approved" && user?.id !== req.requestedBy?.id && (
-                <TouchableOpacity
-                  style={[styles.button, { backgroundColor: "green" }]}
-                  onPress={() => updateStatus(req.id, "Approved")}
-                >
-                  <Text style={styles.buttonText}>Approve</Text>
-                </TouchableOpacity>
-              )}
-              {req.status !== "Approved" && (
-                <TouchableOpacity
-                  style={[styles.button, { backgroundColor: "red" }]}
-                  onPress={() => updateStatus(req.id, "Rejected")}
-                >
-                  <Text style={styles.buttonText}>Reject</Text>
-                </TouchableOpacity>
-              )}
-              {req.status === "Approved" && (
-                <TouchableOpacity
-                  style={[styles.button, { backgroundColor: "orange" }]}
-                  onPress={() => handleDelete(req.id)}
-                >
-                  <Text style={styles.buttonText}>Delete Access</Text>
-                </TouchableOpacity>
-              )}
-            </View>
+      {req.status !== "Rejected" && (
+        <View style={styles.actions}>
+          {req.status !== "Approved" && user?.id !== req.requestedBy?.id && (
+            <TouchableOpacity
+              style={[styles.button, { backgroundColor: "green" }]}
+              onPress={() => updateStatus(req.id, "Approved")}
+            >
+              <Text style={styles.buttonText}>Approve</Text>
+            </TouchableOpacity>
+          )}
+
+          {req.status !== "Approved" && (
+            <TouchableOpacity
+              style={[styles.button, { backgroundColor: "red" }]}
+              onPress={() => updateStatus(req.id, "Rejected")}
+            >
+              <Text style={styles.buttonText}>Reject</Text>
+            </TouchableOpacity>
+          )}
+
+          {req.status === "Approved" && (
+            <TouchableOpacity
+              style={[styles.button, { backgroundColor: "orange" }]}
+              onPress={() => handleDelete(req.id)}
+            >
+              <Text style={styles.buttonText}>Delete Access</Text>
+            </TouchableOpacity>
           )}
         </View>
-      ))}
+      )}
+    </View>
+  );
+
+  return (
+    <View style={{ flex: 1 }}>
+      <FlatList
+        data={requests}
+        keyExtractor={(item) => item.id}
+        renderItem={renderItem}
+        showsVerticalScrollIndicator={false}
+        contentContainerStyle={{ paddingBottom: 20 }}
+        ListEmptyComponent={
+          loading ? (
+            <ActivityIndicator size="large" color="#2563EB" />
+          ) : (
+            <Text>No requests found</Text>
+          )
+        }
+      />
     </View>
   );
 };
+
+// older one
+// return (
+//   <View>
+//     {requests.length === 0 && <Text>No requests found</Text>}
+
+//     {requests.map((req) => (
+//       <View key={req.id} style={styles.card}>
+//         <Text style={styles.name}>{req.name}</Text>
+//         <Text style={styles.email}>{req.email}</Text>
+
+//         <Text style={styles.label}>
+//           Requested By: {req.requestedBy.firstName} {req.requestedBy.lastName} ({req.requestedBy.role})
+//         </Text>
+//         <Text style={styles.label}>
+//           Requested To: {req.requestedTo.firstName} {req.requestedTo.lastName} ({req.requestedTo.role})
+//         </Text>
+
+//         <Text style={styles.status}>{getStatusLabel(req.status)}</Text>
+
+//         {req.status !== "Rejected" && (
+//           <View style={styles.actions}>
+//             {req.status !== "Approved" && user?.id !== req.requestedBy?.id && (
+//               <TouchableOpacity
+//                 style={[styles.button, { backgroundColor: "green" }]}
+//                 onPress={() => updateStatus(req.id, "Approved")}
+//               >
+//                 <Text style={styles.buttonText}>Approve</Text>
+//               </TouchableOpacity>
+//             )}
+//             {req.status !== "Approved" && (
+//               <TouchableOpacity
+//                 style={[styles.button, { backgroundColor: "red" }]}
+//                 onPress={() => updateStatus(req.id, "Rejected")}
+//               >
+//                 <Text style={styles.buttonText}>Reject</Text>
+//               </TouchableOpacity>
+//             )}
+//             {req.status === "Approved" && (
+//               <TouchableOpacity
+//                 style={[styles.button, { backgroundColor: "orange" }]}
+//                 onPress={() => handleDelete(req.id)}
+//               >
+//                 <Text style={styles.buttonText}>Delete Access</Text>
+//               </TouchableOpacity>
+//             )}
+//           </View>
+//         )}
+//       </View>
+//     ))}
+//   </View>
+// );
 
 export default ProfessionalRequestList;
 const styles = StyleSheet.create({

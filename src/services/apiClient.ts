@@ -1,7 +1,7 @@
 import axios from "axios";
 import { store } from "../store/store";
 
-const API_BASE = "http://192.168.29.179:3001";
+const API_BASE = "http://192.168.29.12:3001";
 
 export const apiClient = axios.create({
   baseURL: API_BASE,

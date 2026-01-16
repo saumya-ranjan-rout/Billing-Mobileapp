@@ -29,7 +29,7 @@ export enum ReportType {
 
 export enum ReportFormat {
   JSON = 'json',
-  EXCEL = 'excel',
+  EXCEL = 'excel', 
   PDF = 'pdf',
   CSV = 'csv'
 }

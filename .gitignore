@@ -9,3 +9,7 @@ ios/build/
 .expo/
 dist/
 build/
+# Android build artifacts
+android/app/.cxx/
+android/.cxx/
+*backup.tsx

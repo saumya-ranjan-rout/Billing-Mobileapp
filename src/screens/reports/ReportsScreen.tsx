@@ -90,6 +90,16 @@ const ReportsScreen: React.FC = () => {
           <ReportHistory onViewReport={handleViewReport} />
         )}
 
+        {/* <View style={{ flex: 1 }}>
+          {activeTab === "generate" && (
+            <ReportGenerator onReportGenerated={handleReportGenerated} />
+          )}
+
+          {activeTab === "history" && (
+            <ReportHistory onViewReport={handleViewReport} />
+          )}
+        </View> */}
+
         {/* Report Viewer Modal */}
         <Modal
           visible={isViewerOpen}
@@ -98,10 +108,19 @@ const ReportsScreen: React.FC = () => {
           onRequestClose={handleCloseViewer}
         >
           <View style={styles.modalOverlay}>
-            <View style={styles.modalContent}>
-              <Text style={styles.modalTitle}>
-                {viewingReport?.name || "Report Viewer"}
-              </Text>
+            <View style={styles.modalContent}>              
+              {/* HEADER */}
+              <View style={styles.modalHeader}>
+                <Text style={styles.modalTitle}>
+                  {viewingReport?.name || 'Report Viewer'}
+                </Text>
+
+                <TouchableOpacity onPress={handleCloseViewer}>
+                  <Text style={styles.closeBtn}>✕</Text>
+                </TouchableOpacity>
+              </View>
+              {/* Divider */}
+              <View style={styles.divider} />
 
               {viewingReport && (
                 <ReportViewer
@@ -170,23 +189,57 @@ const styles = StyleSheet.create({
     color: "#2563EB",
   },
 
+  // modalOverlay: {
+  //   flex: 1,
+  //   backgroundColor: "rgba(0,0,0,0.5)",
+  //   justifyContent: "center",
+  //   padding: 16,
+  // },
+
   modalOverlay: {
     flex: 1,
     backgroundColor: "rgba(0,0,0,0.5)",
+    // justifyContent: "flex-end", // ✅ NOT center
     justifyContent: "center",
-    padding: 16,
   },
+
+  // modalContent: {
+  //   backgroundColor: "#fff",
+  //   borderRadius: 10,
+  //   padding: 16,
+  //   maxHeight: "90%",
+  // },
 
   modalContent: {
     backgroundColor: "#fff",
+    // borderTopLeftRadius: 12,
+    // borderTopRightRadius: 12,
     borderRadius: 10,
     padding: 16,
-    maxHeight: "90%",
+    height: "90%",          // ✅ FIXED HEIGHT
   },
 
   modalTitle: {
     fontSize: 18,
     fontWeight: "700",
     marginBottom: 12,
+  },
+
+  modalHeader: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+  },
+
+  closeBtn: {
+    fontSize: 15,
+    fontWeight: '600',
+    color: '#9CA3AF', // ✅ gray color
+  },
+
+  divider: {
+    height: 1,
+    backgroundColor: '#E5E7EB', // light gray line
+    marginVertical: 12,
   },
 });

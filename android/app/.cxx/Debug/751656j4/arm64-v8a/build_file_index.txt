@@ -1,2 +1,0 @@
-G:\Billing_saas\packages\MobileApp\node_modules\react-native-safe-area-context\android\src\main\jni\CMakeLists.txt
-G:\Billing_saas\packages\MobileApp\node_modules\react-native\ReactAndroid\cmake-utils\default-app-setup\CMakeLists.txt
